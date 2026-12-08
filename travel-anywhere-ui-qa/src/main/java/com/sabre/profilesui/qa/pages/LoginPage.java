@@ -26,4 +26,35 @@ public class LoginPage {
 
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Login")).click();
     }
+
+    public LoginPage open() {
+        page.navigate(APP_URL);
+        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Login")).click();
+        page.waitForURL("**/login");
+        return this;
+    }
+
+    public LoginPage useAtk(boolean enabled) {
+        page.getByLabel("use ATK").setChecked(enabled);
+        return this;
+    }
+
+    public void submitToken(String atkToken) {
+        page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("ATK Token")).fill(atkToken);
+        loginButton().click();
+    }
+
+    public void loginWithCredentials(String username, String password) {
+        page.getByLabel("Username").fill(username);
+        page.getByLabel("Password").fill(password);
+        loginButton().click();
+    }
+
+    public Locator errorAlert() {
+        return page.locator(".alert-danger .alert-heading");
+    }
+
+    private Locator loginButton() {
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Login"));
+    }
 }
