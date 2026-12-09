@@ -1,0 +1,16 @@
+travel-anywhere (BE)
+
+[BE-1] POST /booking returns plain text instead of JSON {"id": "..."}  (violates spec/booking-api.yml)
+  Steps:
+   1. POST http://localhost:8080/booking, Content-Type: application/json, valid body
+      (dates in the future, numberOfGuests 2, new e-mail).
+  Actual:   200, body "Booking created successfully with ID: <uuid>"
+  Expected: 200, body {"id":"<uuid>"}
+  Test: BookingControllerIntegrationTest.createBookingResponseMatchesOpenApiContract
+
+[BE-2] Birth date in the future is accepted (requirement: birth date must be in the past)
+  Steps:
+   1. POST http://localhost:8080/booking with valid body but "birthDate" = today + 5 years.
+  Actual:   200 OK, booking created
+  Expected: 400 Bad Request
+  Test: BookingApiTests.testBirthDateInTheFutureIsRejected (travel-anywhere-be-qa)
