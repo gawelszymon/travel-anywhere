@@ -3,6 +3,7 @@
 ## BE
 ### Setup
 - Open the `travel-anywhere-be` as a separate inteliji project
+- aa
 
 - Install dependencies using build maven:
   - `maven -> travel-anywhere-be -> lifecycle -> clean, install`
@@ -40,7 +41,7 @@
 - Install dependencies using build maven:
   - `maven -> travel-anywhere-be -> lifecycle -> clean, install`
 
-- Run the tests 
+- Run the tests
   - Select the test you want to run
   - Right click and select `More Run/Debug` -> `Modify run configuration...`
   - In jdk setting vm options add `-DatkToken=<your_authorization_token>`
