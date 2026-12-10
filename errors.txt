@@ -1,0 +1,32 @@
+travel-anywhere — wspólny rejestr błędów
+
+=== Backend (errors-be.txt) ===
+
+[BE-1] POST /booking zwraca tekst zamiast JSON {"id": "..."} (niezgodność ze specyfikacją booking-api.yml)
+  Kroki: wyślij poprawne POST http://localhost:8080/booking z Content-Type: application/json
+  i datami w przyszłości.
+  Aktualnie: 200, tekst "Booking created successfully with ID: <uuid>".
+  Oczekiwane: 200, JSON {"id":"<uuid>"}.
+  Test: BookingControllerIntegrationTest.createBookingResponseMatchesOpenApiContract
+
+[BE-2] Akceptowana jest data urodzenia w przyszłości
+  Kroki: wyślij poprawne POST /booking z birthDate ustawionym w przyszłości.
+  Aktualnie: 200 OK i rezerwacja zostaje utworzona.
+  Oczekiwane: 400 Bad Request.
+  Test: BookingApiTests.testBirthDateInTheFutureIsRejected (travel-anywhere-be-qa)
+
+=== UI (errors-ui.txt) ===
+
+[UI-1] Data przyjazdu ustawiona na dzisiejszy dzień może zostać odrzucona
+  Kroki: wypełnij formularz rezerwacji poprawnymi danymi, ustaw Start Date na
+  dzisiejszą datę i wyślij formularz.
+  Aktualnie: walidacja może uznać tę datę za przeszłą, ponieważ porównuje
+  północ daty z bieżącym timestampem.
+  Oczekiwane: jeśli dozwolony jest przyjazd dzisiaj, porównanie powinno dotyczyć
+  dni kalendarzowych. Szczegóły: errors-ui.txt.
+
+[UI-2] Formularz przekazywał daty jako tekst, mimo że typ deklarował Date
+  Wykrycie: test jednostkowy poprawnego wysłania formularza.
+  Aktualnie: kontrolki daty przekazują tekst YYYY-MM-DD.
+  Oczekiwane: deklaracja typu zgodna z rzeczywistymi danymi.
+  Status: naprawiono — FormDataType używa teraz string dla pól dat.

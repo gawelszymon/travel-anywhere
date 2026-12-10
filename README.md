@@ -30,18 +30,20 @@
   - ```npm run dev ```
 
 ## QA
-### prerequisites
+### UI tests
 
-- BE application running locally
-- UI application running locally
+- Run the unit and integration tests:
+  - `cd travel-anywhere-ui`
+  - `npm install`
+  - `npm test`
 
-### Setup
-- Open the `travel-anywhere-ui-qa` as a separate inteliji project
+### System tests
 
-- Install dependencies using build maven:
-  - `maven -> travel-anywhere-be -> lifecycle -> clean, install`
+- Start the UI locally with `npm run dev` in `travel-anywhere-ui`.
+- Install the Playwright Chromium browser once:
+  - `cd travel-anywhere-ui-qa`
+  - `mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"`
+- Run the browser tests:
+  - `mvn test`
 
-- Run the tests
-  - Select the test you want to run
-  - Right click and select `More Run/Debug` -> `Modify run configuration...`
-  - In jdk setting vm options add `-DatkToken=<your_authorization_token>`
+The system tests use a dummy ATK and mocked booking API responses; no real token or booking backend is required.

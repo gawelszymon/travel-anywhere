@@ -1,0 +1,19 @@
+travel-anywhere (UI)
+
+[UI-1] Data przyjazdu ustawiona na dzisiejszy dzień może zostać odrzucona
+  Kroki:
+   1. Otwórz formularz rezerwacji i wypełnij pozostałe pola poprawnymi danymi.
+   2. Ustaw Start Date na dzisiejszą datę; analogicznie problem dotyczy End Date.
+   3. Wyślij formularz.
+  Aktualnie: walidacja może uznać datę za przeszłą, bo porównuje datę bez godziny
+  z bieżącym timestampem (schema .min(new Date())).
+  Oczekiwane: jeśli dozwolony jest przyjazd dzisiaj, walidacja powinna porównywać
+  same dni kalendarzowe.
+  Źródło: przegląd walidacji w travel-anywhere-ui/components/HotelReservationForm.tsx.
+
+[UI-2] Formularz przekazywał daty jako tekst, mimo że typ deklarował Date
+  Wykrycie: test jednostkowy poprawnego wysłania formularza.
+  Aktualnie: przy submit wartości kontrolek daty są tekstami YYYY-MM-DD.
+  Oczekiwane: typ TypeScript powinien opisywać rzeczywisty format przekazywany
+  do warstwy API.
+  Status: naprawiono — FormDataType opisuje teraz pola dat jako string.

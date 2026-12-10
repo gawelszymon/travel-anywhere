@@ -1,6 +1,6 @@
 import {Alert, Button, Col, Form, InputGroup, Row} from "react-bootstrap";
 import React from "react";
-import z, {TypeOf, undefined} from "zod";
+import z from "zod";
 import {Formik} from "formik";
 import {toFormikValidationSchema} from "zod-formik-adapter";
 
@@ -28,20 +28,20 @@ const formSchema = z.object({
     }
 });
 
-type formInputs = TypeOf<typeof formSchema>;
-
 export type FormDataType = {
     firstName: string
     lastName: string
-    birthDate: Date
+    birthDate: string
     email: string
-    startDate: Date
-    endDate: Date
+    startDate: string
+    endDate: string
     numberOfGuests: number
 }
 
+type formInputs = FormDataType;
+
 export type Props = {
-    error: String | null;
+    error: string | null;
     onSubmit: (dormData: FormDataType) => void;
 };
 
@@ -62,10 +62,10 @@ export default function HotelReservationForm(props: Props) {
                 initialValues={{
                     firstName: "",
                     lastName: "",
-                    birthDate: undefined,
+                    birthDate: "",
                     email: "",
-                    startDate: undefined,
-                    endDate: undefined,
+                    startDate: "",
+                    endDate: "",
                     numberOfGuests: 0,
                 }}
             >
